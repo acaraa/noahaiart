@@ -456,6 +456,28 @@
         .hero-media video{object-position:74% 38%;}
         .hero-media img{object-position:center 45%;}
       }
+      /* 유료 과정 — 1급 배너 카드 */
+      .paid-card{display:flex;background:linear-gradient(120deg,var(--navy-deep) 0%,var(--navy) 55%,var(--navy-soft) 100%);border:1px solid var(--amber);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+      .paid-visual{position:relative;flex:0 0 240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:28px 16px;background:radial-gradient(120% 140% at 15% 0%,rgba(233,168,58,.28) 0%,rgba(233,168,58,0) 55%);}
+      .paid-badge{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:4px 9px;background:var(--amber-bright);color:#1c1405;}
+      .paid-mark{font-family:var(--font-serif);font-size:64px;font-weight:900;color:#fff;line-height:1;text-align:center;}
+      .paid-mark::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--amber-bright);margin:12px auto 0;}
+      .paid-mark-sub{font-size:14px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.85);margin-top:12px;}
+      .paid-body{flex:1;padding:26px 28px;display:flex;flex-direction:column;gap:9px;color:#fff;}
+      .paid-body .tags{display:flex;gap:6px;flex-wrap:wrap;}
+      .paid-body .tag{background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);}
+      .paid-body h3{margin:0;font-family:var(--font-serif);font-size:24px;font-weight:900;line-height:1.35;}
+      .paid-body p{margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.85);}
+      .paid-schedule b{color:var(--amber-bright);}
+      .paid-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px;}
+      .paid-price{font-size:26px;font-weight:900;color:#fff;}
+      @media (max-width:640px){
+        .paid-card{flex-direction:column;}
+        .paid-visual{flex:none;padding:36px 16px 20px;}
+        .paid-mark{font-size:48px;}
+        .paid-body{padding:20px;}
+        .paid-body h3{font-size:20px;}
+      }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto;}
         *{transition:none !important;}
@@ -491,6 +513,7 @@
           </a>
           <a href="#start">처음 시작하기</a>
           <a href="#free7" class="active">무료 자료</a>
+          <a href="#level1">1급 과정</a>
           <a href="#resources">자료실</a>
           <a href="#videos">쇼츠 · 영상</a>
           <a href="#spaces">다른 공간</a>
@@ -729,6 +752,31 @@
                    (adsbygoogle = window.adsbygoogle || []).push({});
               </script>
             </div>
+          </section>
+
+          <!-- 유료 과정 -->
+          <section class="block" id="level1">
+            <div class="sec-head"><div>
+              <h2>유료 과정</h2>
+              <p class="sec-sub">무료 자료로 감을 잡았다면, 자격 취득까지 이어지는 과정이에요.</p></div>
+            </div>
+            <article class="paid-card" data-title="AI아트지도사 1급 교육과정">
+              <div class="paid-visual" aria-hidden="true">
+                <span class="paid-badge">유료 · 자격 과정</span>
+                <span class="paid-mark">1급</span>
+                <span class="paid-mark-sub">AI아트지도사</span>
+              </div>
+              <div class="paid-body">
+                <div class="tags"><span class="tag">Zoom 실시간</span><span class="tag">강사진 9명</span><span class="tag">검정시험</span></div>
+                <h3>AI아트지도사 1급 교육과정</h3>
+                <p>매주 수요일 저녁 8시, Zoom 실시간 강의 9회와 오프라인 검정시험으로 이어지는 AI아트지도사 1급 취득 과정이에요. 강사진 9명이 AI 동향부터 강의 개발, 개인 브랜딩까지 나눠 맡아요.</p>
+                <p class="paid-schedule"><b>2026년 12월 9일 ~ 2027년 2월 3일</b> · 매주 수요일 20:00 · 지금 진행 중이에요</p>
+                <div class="paid-foot">
+                  <span class="paid-price">590,000원</span>
+                  <a class="btn btn-amber" href="https://www.onclassone.com/classes/325804" target="_blank" rel="noopener">온클래스원에서 신청하기</a>
+                </div>
+              </div>
+            </article>
           </section>
 
           <!-- 자료실 -->
