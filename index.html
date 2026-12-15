@@ -471,6 +471,11 @@
       .paid-schedule b{color:var(--amber-bright);}
       .paid-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px;}
       .paid-price{font-size:26px;font-weight:900;color:#fff;}
+      .paid-price-wrap{display:flex;flex-direction:column;gap:2px;}
+      .paid-price-note{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--amber-bright);}
+      .paid-price-row{display:flex;align-items:baseline;gap:10px;}
+      .paid-price-was{font-size:17px;font-weight:700;color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-thickness:2px;}
+      .paid-actions{display:flex;gap:10px;flex-wrap:wrap;}
       @media (max-width:640px){
         .paid-card{flex-direction:column;}
         .paid-visual{flex:none;padding:36px 16px 20px;}
@@ -480,7 +485,6 @@
       }
       .paid-body p.paid-elig{font-size:13.5px;color:rgba(255,255,255,.78);}
       .paid-elig b{color:var(--amber-bright);}
-      .paid-elig a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--amber-bright);text-underline-offset:3px;}
       /* 수강 후기 */
       .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
       .review-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;}
@@ -577,7 +581,7 @@
                 <p>미드저니 그림부터 성경 영상까지, 처음이어도 따라올 수 있게 정리했어요. 온클래스원 무료 자료 7종으로 시작해 자료실과 쇼츠로 한 걸음씩 가면 됩니다.</p>
                 <div class="hero-cta">
                   <a class="btn btn-amber" href="#free7">무료 자료 7종 보기</a>
-                  <a class="btn btn-outline-w" href="#resources">자료실 둘러보기</a>
+                  <a class="btn btn-outline-w" href="#level1">자격 과정 보기</a>
                 </div>
                 <div class="hero-meta">
                   <div><b>무료 7종</b><span>온클래스원 자료</span></div>
@@ -782,10 +786,16 @@
                 <h3>AI아트지도사 1급 교육과정</h3>
                 <p>매주 수요일 저녁 8시, Zoom 실시간 강의 9회와 오프라인 검정시험으로 이어지는 AI아트지도사 1급 취득 과정이에요. 강사진 9명이 AI 동향부터 강의 개발, 개인 브랜딩까지 나눠 맡아요.</p>
                 <p class="paid-schedule"><b>2026년 12월 9일 ~ 2027년 2월 3일</b> · 매주 수요일 20:00 · 지금 진행 중이에요</p>
-                <p class="paid-elig"><b>신청 자격</b> AI아트지도사 2급 또는 AI그림책제작운용지도사 1급 소지자 · 자격이 아직 없다면 <a href="#free7">무료 자료의 2급 과정</a>부터 시작하세요</p>
+                <p class="paid-elig"><b>신청 자격</b> AI아트지도사 2급 또는 AI그림책제작운용지도사 1급 소지자</p>
                 <div class="paid-foot">
-                  <span class="paid-price">590,000원</span>
-                  <a class="btn btn-amber" href="https://www.onclassone.com/classes/325804" target="_blank" rel="noopener">온클래스원에서 신청하기</a>
+                  <span class="paid-price-wrap">
+                    <span class="paid-price-note">얼리버드 이벤트</span>
+                    <span class="paid-price-row"><s class="paid-price-was">690,000원</s><span class="paid-price">590,000원</span></span>
+                  </span>
+                  <span class="paid-actions">
+                    <a class="btn btn-amber" href="https://www.onclassone.com/classes/325804" target="_blank" rel="noopener">1급 신청하기</a>
+                    <a class="btn btn-outline-w" href="#free7">2급이 없다면: 무료 2급 과정부터</a>
+                  </span>
                 </div>
               </div>
             </article>
