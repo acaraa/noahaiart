@@ -478,6 +478,17 @@
         .paid-body{padding:20px;}
         .paid-body h3{font-size:20px;}
       }
+      .paid-body p.paid-elig{font-size:13.5px;color:rgba(255,255,255,.78);}
+      .paid-elig b{color:var(--amber-bright);}
+      .paid-elig a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--amber-bright);text-underline-offset:3px;}
+      /* 수강 후기 */
+      .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+      .review-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;}
+      .review-card blockquote{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink-2);}
+      .review-card blockquote::before{content:"\201C";display:block;font-family:var(--font-serif);font-size:34px;font-weight:900;line-height:.6;color:var(--amber);margin-bottom:10px;}
+      .review-card figcaption{margin-top:auto;font-size:13px;color:var(--ink-3);}
+      .review-card figcaption b{color:var(--ink);font-size:13.5px;}
+      @media (max-width:820px){ .reviews{grid-template-columns:1fr;} }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto;}
         *{transition:none !important;}
@@ -771,12 +782,35 @@
                 <h3>AI아트지도사 1급 교육과정</h3>
                 <p>매주 수요일 저녁 8시, Zoom 실시간 강의 9회와 오프라인 검정시험으로 이어지는 AI아트지도사 1급 취득 과정이에요. 강사진 9명이 AI 동향부터 강의 개발, 개인 브랜딩까지 나눠 맡아요.</p>
                 <p class="paid-schedule"><b>2026년 12월 9일 ~ 2027년 2월 3일</b> · 매주 수요일 20:00 · 지금 진행 중이에요</p>
+                <p class="paid-elig"><b>신청 자격</b> AI아트지도사 2급 또는 AI그림책제작운용지도사 1급 소지자 · 자격이 아직 없다면 <a href="#free7">무료 자료의 2급 과정</a>부터 시작하세요</p>
                 <div class="paid-foot">
                   <span class="paid-price">590,000원</span>
                   <a class="btn btn-amber" href="https://www.onclassone.com/classes/325804" target="_blank" rel="noopener">온클래스원에서 신청하기</a>
                 </div>
               </div>
             </article>
+          </section>
+
+          <!-- 수강 후기 -->
+          <section class="block" id="reviews">
+            <div class="sec-head"><div>
+              <h2>수강 후기</h2>
+              <p class="sec-sub">AI아트지도사 2급 과정 수강 후기 · 온클래스원</p></div>
+            </div>
+            <div class="reviews">
+              <figure class="review-card">
+                <blockquote>아트에 대한 다양한 시각을 배우면서 AI로 다채로운 이미지와 영상을 만들어 낼수 있어서 유용한 강의였습니다. 노주나강사님께서 세세하게 예시를 보여주셔서 도움이 많이 되었고 편한 분위기로 강의해주셔서 긴장감없이 잘 강의를 들을수 있어서 좋았습니다.</blockquote>
+                <figcaption><b>가**사</b> · AI아트지도사 2급 과정</figcaption>
+              </figure>
+              <figure class="review-card">
+                <blockquote>매주 훌륭한 강의로 잘 이해하고 따라갈 수 있도록 지도해 주셔서 감사합니다. 그리고 막대한 자료 정말 많은 시간과 정성이 들어 있는 소중한 자료를 아낌없이 공유해 주시고, 잘 할 수 있도록 격려해 주셔서 감사합니다.</blockquote>
+                <figcaption><b>김*미</b> · AI아트지도사 2급 과정</figcaption>
+              </figure>
+              <figure class="review-card">
+                <blockquote>특히 많이 궁금해하던 미드저니 첫 강의, 매우 재미있고 흥미로왔어요. 배울 건 많은데 체력은 점점 딸리고ㅠㅠ 그래도 앞으로 열심히 해보겠습니다^^</blockquote>
+                <figcaption><b>김*종</b> · AI아트지도사 2급 과정</figcaption>
+              </figure>
+            </div>
           </section>
 
           <!-- 자료실 -->
