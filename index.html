@@ -95,7 +95,10 @@
       /* 헤더 */
       header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
       .header-main{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px;}
-      .brand{display:flex;align-items:baseline;gap:10px;flex-shrink:0;}
+      .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+      .brand-mark{width:34px;height:34px;flex-shrink:0;}
+      .footer-brand{display:flex;align-items:center;gap:10px;}
+      .footer-brand .brand-mark{width:32px;height:32px;}
       .brand .brand-en{font-family:var(--font-serif);font-weight:900;font-size:24px;color:var(--navy);letter-spacing:-.01em;}
       @media (prefers-color-scheme: dark){ .brand .brand-en{color:var(--ink);} }
       .brand .brand-en em{font-style:normal;color:var(--amber);}
@@ -293,6 +296,27 @@
       .vcard .vlink{font-size:13.5px;font-weight:700;color:var(--amber-bright);padding:4px 0;min-height:32px;display:inline-flex;align-items:center;gap:4px;}
       .vcard .vlink:hover{text-decoration:underline;}
 
+
+      .faq-list{display:flex;flex-direction:column;gap:10px;}
+      .faq-list details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;}
+      .faq-list summary{font-weight:800;cursor:pointer;}
+      .faq-list p{margin:10px 0 2px;color:var(--ink-2);line-height:1.65;}
+
+      /* 블로그 최신 글 */
+      .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+      .bcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:border-color .15s, transform .15s;}
+      .bcard:hover{border-color:var(--amber);transform:translateY(-2px);}
+      .bcard .bthumb{aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 140% at 15% 0%, #2a4d79 0%, #12283f 55%, #0b1a2c 100%);position:relative;flex-shrink:0;}
+      .bcard .bthumb img{width:100%;height:100%;object-fit:cover;}
+      .bcard .bbody{padding:15px 17px 16px;display:flex;flex-direction:column;gap:6px;flex:1;}
+      .bcard .bmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);font-weight:600;}
+      .bcard .bcat{color:var(--amber-strong);background:var(--amber-pale);border-radius:999px;padding:2px 9px;font-weight:700;}
+      .bcard h3{margin:0;font-size:15.5px;font-weight:800;line-height:1.45;flex:1;}
+      .bcard .blink{font-size:13.5px;font-weight:700;color:var(--amber-strong);display:inline-flex;align-items:center;gap:4px;padding:4px 0;min-height:32px;}
+      .bcard:hover .blink{text-decoration:underline;}
+      @media (max-width:820px){ .blog-grid{grid-template-columns:1fr 1fr;} }
+      @media (max-width:520px){ .blog-grid{grid-template-columns:1fr;} }
+
       /* 다른 공간 */
       .space-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
       .space{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;transition:border-color .15s, transform .15s;}
@@ -396,7 +420,8 @@
     <header class="site">
       <div class="wrap header-main">
         <a class="brand" href="#top" aria-label="Noah AI Art 홈">
-          <span class="brand-en">Noah <em>AI Art</em></span>
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#12283f"/><path d="M24 78V22h13l26 34V22h13v56H63L37 44v34z" fill="#fff"/><circle cx="76" cy="24" r="7" fill="#e8a33d"/></svg>
+          <span class="brand-en">Noah <em>AI</em> Art</span>
           <span class="brand-ko">노주나 · KCA아카데미</span>
         </a>
         <form class="search" id="siteSearch" role="search">
@@ -913,6 +938,87 @@
             </div>
           </section>
 
+
+          <!-- 미드저니 FAQ -->
+          <section class="block" id="faq-midjourney">
+            <div class="sec-head"><div><h2>미드저니, 자주 묻는 질문</h2>
+            <p class="sec-sub">미드저니를 어디서 어떻게 배우면 좋을지 정리했어요.</p></div></div>
+            <div class="faq-list">
+              <details><summary>미드저니, 어디서 배우면 좋을까요?</summary><p>처음이라면 무료 가이드부터 시작하는 게 좋습니다. KCA아카데미 노주나 강사의 미드저니 무료 가이드는 입문부터 화풍 섞기까지 따라 할 수 있게 정리돼 있고, 자료실 카드에서 바로 받을 수 있습니다.</p></details>
+              <details><summary>미드저니 강의는 어떤 기준으로 고르면 되나요?</summary><p>세 가지를 보세요. 첫째, 예시 이미지가 실제로 들어 있는지. 둘째, 스타일 코드(SREF)처럼 화풍을 고정하는 방법을 다루는지. 셋째, 최신 버전 기준으로 업데이트되는지. 노주나 강사는 미드저니 V9에서도 기존 SREF 스타일 코드가 그대로 통하는지 직접 시험해 확인했습니다.</p></details>
+              <details><summary>무료로 들을 수 있는 미드저니 강의가 있나요?</summary><p>있습니다. 온클래스원의 '[AI아트지도사 2급] 취득 용 8시간 보충강의'는 동영상 4개, 총 7시간 28분으로 1~4주차 모두 미드저니만 다루며 무료입니다. AI아트지도사 2급 양성과정(동영상 8개, 14시간 39분)도 무료로 열려 있습니다.</p></details>
+              <details><summary>미드저니 스타일 코드(SREF) 자료는 어디서 받나요?</summary><p>홈페이지 자료실에 SREF 스타일 가이드와 스타일 프롬프트 100이 카드로 정리돼 있습니다. 스튜디오 프롬프트 갤러리에서는 좋은 작품에 붙은 프롬프트를 복사해 바로 써 볼 수 있습니다.</p></details>
+            </div>
+          </section>
+
+          <!-- 블로그 최신 글 -->
+          <section class="block" id="blog">
+            <div class="sec-head">
+              <div>
+                <h2>블로그 최신 글</h2>
+                <p class="sec-sub">네이버 블로그 KCA아카데미에 새로 올린 글이에요. 화가들 시리즈와 AI 이야기.</p>
+              </div>
+              <a class="more" href="https://blog.naver.com/acara101" target="_blank" rel="noopener">블로그 가기
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="blog-grid" id="blogGrid">
+              <a class="bcard" href="https://blog.naver.com/acara101/224514172599" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTNfMjcg/MDAxNzk3MTE4OTEyMzU3.zqd70449BXplbEuAMWKOcAxJ_sHmtxGi0EZW7RMBpb8g.Yk6CCdROJ-DryIghpxcNlCwqekp3XMVcGX8BQhJeRhMg.PNG/art-a.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI아트</span><time>2026.12.13</time></span>
+                  <h3>AI 정물 이미지의 겹침: 따로 놓기와 일부 가리기 비교</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+              <a class="bcard" href="https://blog.naver.com/acara101/224514169909" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTNfOTcg/MDAxNzk3MTE5MDM1MzUz.pWnM0CnkACfustMrRlNQsz7kHXguWm3I5N1k1YMvcMUg.QJp_CuO5d8bAtF5BzzOyAnWWMSh57kSZu876Prm-c8Ig.PNG/news-a.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI이야기</span><time>2026.12.13</time></span>
+                  <h3>Gemini의 새 플러그인, 설치와 앱 연결은 달라요</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+              <a class="bcard" href="https://blog.naver.com/acara101/224513247633" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTJfMjM0/MDAxNzk3MDMyNzY4ODY4.dLwy4p6xdSxT7rsQ-HrX14jA54cN4B4xfN0HjkdSw40g.df6n4uX-SkdYjnm_ct8eYEqjivO_-XdYjc_N2rfVS98g.PNG/news-A.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI이야기</span><time>2026.12.12</time></span>
+                  <h3>구글 Drive의 HTML 미리보기, 공유와 웹 공개는 달라요</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+              <a class="bcard" href="https://blog.naver.com/acara101/224513244860" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTJfMjYy/MDAxNzk3MDMyNjUyNTQ1.2qWC8sK3UFiWS4DuDSOk8ijgmioqVSq6Y7FxGfTU6u0g.q-yIs-K6-cH_2_qHXAGFORRcnDGcTOlfUbbozh3nFlog.PNG/art-A.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI아트</span><time>2026.12.12</time></span>
+                  <h3>AI 꽃 일러스트의 방향감: 곧게 선 줄기와 휘어진 줄기 비교</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+              <a class="bcard" href="https://blog.naver.com/acara101/224512079751" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTBfMjE5/MDAxNzk2ODU5OTI2OTY3.UmhRhnavGd74Fr1ScvcU5kG3UTXon0rhXciS_0czYCYg.lKsqb1JXfcj6JTaDgSupRnrDPor2fG2zUfGPCXdaCYIg.PNG/art-a.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI아트</span><time>2026.12.11</time></span>
+                  <h3>AI 일러스트의 표면 표현: 매끈한 색과 붓 자국 비교</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+              <a class="bcard" href="https://blog.naver.com/acara101/224512076429" target="_blank" rel="noopener">
+                <span class="bthumb"><img src="https://blogthumb.pstatic.net/MjAyNjEyMTBfMjg0/MDAxNzk2ODU5NzE5NDkw.6ywaSU3swiBAR80p0ZsQpc-b9_XDxYQLvo_nH0Q-iI8g.lGyVosDyomp62n6iajU6KOoG_EyOEUMQcAjon7Gx-dcg.PNG/news-1.png?type=s3" alt="" loading="lazy" onerror="this.remove()" /></span>
+                <span class="bbody">
+                  <span class="bmeta"><span class="bcat">AI이야기</span><time>2026.12.11</time></span>
+                  <h3>Nano Banana 3의 부분 편집, 수정 가능한 파일과는 달라요</h3>
+                  <span class="blink">블로그에서 읽기
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                </span>
+              </a>
+            </div>
+          </section>
+
           <!-- 다른 공간 -->
           <section class="block" id="spaces">
             <div class="sec-head">
@@ -1066,7 +1172,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
-            <span class="brand-en">Noah <em>AI Art</em></span>
+            <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#12283f"/><path d="M24 78V22h13l26 34V22h13v56H63L37 44v34z" fill="#fff"/><circle cx="76" cy="24" r="7" fill="#e8a33d"/></svg><span class="brand-en">Noah <em>AI</em> Art</span>
             <p>AI로 만들고, 말씀으로 나누는 곳.<br />무료 가이드에서 시작해 보세요.</p>
           </div>
           <div>
@@ -1331,6 +1437,37 @@
           });
         });
         applyMotion('all');
+      })();
+    </script>
+
+    <script>
+      // 블로그 최신 글: RSS로 갱신 시도, 실패하면 정적 카드 유지
+      (function () {
+        var grid = document.getElementById('blogGrid');
+        if (!grid || !window.fetch || !window.DOMParser) return;
+        fetch('https://rss.blog.naver.com/acara101.xml')
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (xml) {
+            var doc = new DOMParser().parseFromString(xml, 'text/xml');
+            var items = Array.prototype.slice.call(doc.querySelectorAll('item'), 0, 6);
+            if (!items.length) return;
+            grid.innerHTML = items.map(function (it) {
+              var title = (it.querySelector('title') || {}).textContent || '';
+              var link = (it.querySelector('guid') || it.querySelector('link') || {}).textContent || 'https://blog.naver.com/acara101';
+              var cat = ((it.querySelector('category') || {}).textContent || '').trim();
+              var date = new Date((it.querySelector('pubDate') || {}).textContent || '');
+              var dstr = isNaN(date) ? '' : date.getFullYear() + '.' + String(date.getMonth() + 1).padStart(2, '0') + '.' + String(date.getDate()).padStart(2, '0');
+              var desc = (it.querySelector('description') || {}).textContent || '';
+              var m = desc.match(/<img src="([^"]+)"/);
+              var esc = function (x) { return x.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+              return '<a class="bcard" href="' + esc(link) + '" target="_blank" rel="noopener">' +
+                '<span class="bthumb">' + (m ? '<img src="' + esc(m[1]) + '" alt="" loading="lazy" onerror="this.remove()" />' : '') + '</span>' +
+                '<span class="bbody"><span class="bmeta">' + (cat ? '<span class="bcat">' + esc(cat) + '</span>' : '') + '<time>' + dstr + '</time></span>' +
+                '<h3>' + esc(title) + '</h3>' +
+                '<span class="blink">블로그에서 읽기</span></span></a>';
+            }).join('');
+          })
+          .catch(function () { /* CORS 등으로 막히면 정적 카드 그대로 */ });
       })();
     </script>
   </body>
