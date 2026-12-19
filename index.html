@@ -53,8 +53,6 @@
         --ink-3:#71808f;
         --line:#d9e0e8;
         --chip:#eef3f8;
-        --ad-bg:#eef1f4;
-        --ad-line:#c9d2dc;
         --shadow:0 10px 30px rgba(11,26,44,.10);
         --shadow-sm:0 2px 10px rgba(11,26,44,.08);
         --radius:14px;
@@ -78,8 +76,6 @@
           --ink-3:#8496a9;
           --line:#24374d;
           --chip:#182a40;
-          --ad-bg:#0e1a29;
-          --ad-line:#263a52;
           --shadow:0 10px 30px rgba(0,0,0,.45);
           --shadow-sm:0 2px 10px rgba(0,0,0,.35);
         }
@@ -142,15 +138,10 @@
       .sub-nav button:hover{color:var(--ink);}
       .sub-nav button.active{color:var(--amber-strong);border-bottom-color:var(--amber);font-weight:800;}
 
-      /* 광고 레일 레이아웃 */
-      .page-grid{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:22px;max-width:1400px;margin:0 auto;padding:26px 20px 0;align-items:start;}
-      .ad-rail{position:sticky;top:132px;}
-      .ad-box{border:1.5px dashed var(--ad-line);background:var(--ad-bg);border-radius:10px;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px 10px;}
-      .ad-box .ad-tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ad-line);border-radius:4px;padding:2px 7px;background:var(--surface);}
-      .ad-box p{margin:0;font-size:12px;line-height:1.5;}
-      .ad-box.tall{min-height:480px;}
-      .ad-box.infeed{min-height:110px;flex-direction:row;gap:14px;margin:8px 0 0;}
+      /* 본문 레이아웃과 하단 광고 */
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:1060px;margin:0 auto;padding:26px 20px 0;align-items:start;}
       .ad-slot{display:block;}
+      .ad-slot-bottom{max-width:1060px;margin:56px auto 0;padding:0 20px;}
       .content-col{min-width:0;}
       .content-inner{max-width:1020px;margin:0 auto;}
 
@@ -368,8 +359,6 @@
 
       /* 반응형 */
       @media (max-width:1180px){
-        .page-grid{grid-template-columns:minmax(0,1fr);}
-        .ad-rail{display:none;}
         .cat-grid{grid-template-columns:repeat(3,1fr);}
         .video-cards{grid-template-columns:repeat(2,1fr);}
         .space-grid{grid-template-columns:repeat(3,1fr);}
@@ -407,7 +396,6 @@
         .video-cards{grid-template-columns:1fr;}
         .space-grid{grid-template-columns:1fr 1fr;}
         .hero-meta div{padding-right:14px;margin-right:14px;}
-        .ad-box.infeed{flex-direction:column;gap:6px;padding:18px 12px;}
       }
 
       /* 히어로 고래 영상 ↔ 그림 크로스페이드 */
@@ -553,19 +541,6 @@
     </header>
 
     <div class="page-grid" id="top">
-      <aside class="ad-rail" aria-label="광고 영역 왼쪽">
-        <div class="ad-slot">
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-9214017710088520"
-               data-ad-slot="2852906268"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-      </aside>
 
       <main class="content-col">
         <div class="content-inner">
@@ -757,17 +732,6 @@
                 <p>가이드로 전체 그림을 보고, 키트로 만들어 보고, 강의로 깊이 들어가면 돼요. 일곱 가지 모두 무료라 순서에 얽매이지 않아도 괜찮아요.</p>
               </div>
 
-            </div>
-            <div class="ad-slot" aria-label="광고 영역 본문 중간" style="margin-top:26px;">
-              <ins class="adsbygoogle"
-                   style="display:block"
-                   data-ad-client="ca-pub-9214017710088520"
-                   data-ad-slot="2852906268"
-                   data-ad-format="auto"
-                   data-full-width-responsive="true"></ins>
-              <script>
-                   (adsbygoogle = window.adsbygoogle || []).push({});
-              </script>
             </div>
           </section>
 
@@ -1213,19 +1177,18 @@
         </div>
       </main>
 
-      <aside class="ad-rail" aria-label="광고 영역 오른쪽">
-        <div class="ad-slot">
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-9214017710088520"
-               data-ad-slot="2852906268"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-      </aside>
+    </div>
+
+    <div class="ad-slot ad-slot-bottom" aria-label="광고 영역 하단">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-9214017710088520"
+           data-ad-slot="2852906268"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
     </div>
 
     <footer class="site" id="sitemap">
